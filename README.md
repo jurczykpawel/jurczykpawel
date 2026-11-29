@@ -88,7 +88,6 @@ Embeddable video player. One script tag. YouTube, Vimeo, MP4, HLS. Plugin-first.
 ## Contributions Elsewhere
 
 - **[fix(registry): position flowchart typing beats with label-relative offsets](https://github.com/heygen-com/hyperframes/pull/2549)** in [heygen-com/hyperframes](https://github.com/heygen-com/hyperframes) — merged 2026-07-17
-- **[Add JSON API endpoint (POST /api/shorten)](https://github.com/unkn0w/justopen.app/pull/1)** in [unkn0w/justopen.app](https://github.com/unkn0w/justopen.app) — merged 2026-06-22
 <!-- CONTRIB:END -->
 
 ## Stack & Tools
