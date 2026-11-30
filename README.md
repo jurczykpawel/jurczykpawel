@@ -5,7 +5,7 @@
 I use AI to build open source tools that replace expensive SaaS, so you can run your business on your own server for a fraction of the cost.
 
 <!-- COUNT:START -->
-**13** public projects &nbsp;·&nbsp; **⭐ 41** total stars &nbsp;·&nbsp; TypeScript · Shell · C# · PHP · Python
+**13** public projects &nbsp;·&nbsp; **⭐ 42** total stars &nbsp;·&nbsp; TypeScript · Shell · C# · PHP · Python
 <!-- COUNT:END -->
 &nbsp;·&nbsp; auto-updated nightly from GitHub 🤖
 
@@ -28,7 +28,7 @@ Self-hosted, source-available Facebook & Instagram automation: publishing & sche
 ### [sellf](https://github.com/jurczykpawel/sellf)
 Self-hosted platform for selling digital products. Stripe payments, sales funnels, 0% platform fees.
 
-<sub>🟦 TypeScript &nbsp;·&nbsp; ⭐ 15</sub>
+<sub>🟦 TypeScript &nbsp;·&nbsp; ⭐ 16</sub>
 
 ### [ai-api-catalog](https://github.com/jurczykpawel/ai-api-catalog)
 Compare prices & providers for 2000+ AI models — LLMs, video, image, audio
