@@ -5,7 +5,7 @@
 I use AI to build open source tools that replace expensive SaaS, so you can run your business on your own server for a fraction of the cost.
 
 <!-- COUNT:START -->
-**13** public projects &nbsp;·&nbsp; **⭐ 44** total stars &nbsp;·&nbsp; TypeScript · Shell · C# · PHP · Python
+**12** public projects &nbsp;·&nbsp; **⭐ 43** total stars &nbsp;·&nbsp; TypeScript · C# · PHP · Python · Shell
 <!-- COUNT:END -->
 &nbsp;·&nbsp; auto-updated nightly from GitHub 🤖
 
@@ -42,11 +42,6 @@ Self-hostable form-to-email + transactional email sender on Cloudflare Workers (
 
 ### [stackpilot](https://github.com/jurczykpawel/stackpilot)
 The AI-native self-hosting toolkit. Deploy 25+ production-optimized Docker apps to any VPS with a single command.
-
-<sub>🐚 Shell &nbsp;·&nbsp; ⭐ 1</sub>
-
-### [voicetype](https://github.com/jurczykpawel/voicetype)
-Free, fully local dictation for macOS — a self-hosted SuperWhisper alternative (whisper.cpp + Keyboard Maestro + Raycast). No API, no subscription, offline.
 
 <sub>🐚 Shell &nbsp;·&nbsp; ⭐ 1</sub>
 
