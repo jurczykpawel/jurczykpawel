@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Agenci AI w kodzie</title>
+<style>
+:root{--bg:#fff;--fg:#1a1a1f;--mut:#6b6b76;--card:#f5f5f8;--line:#dcdce2;--c0:#d97757;--c1:#10a37f;--c2:#8b8b96;--c3:#4a6cf7}
+@media(prefers-color-scheme:dark){:root{--bg:#121216;--fg:#ececf0;--mut:#9a9aa6;--card:#1c1c22;--line:#34343c}}
+*{box-sizing:border-box}body{margin:0;padding:24px 16px;background:var(--bg);color:var(--fg);font:15px/1.5 system-ui,sans-serif}
+main{max-width:980px;margin:auto}h1{margin:0 0 4px;font-size:1.6rem}.sub{color:var(--mut);margin:0 0 20px}
+.bar{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:end;background:var(--card);padding:14px;border-radius:12px;margin-bottom:16px}
+label{display:flex;flex-direction:column;font-size:12px;color:var(--mut);gap:3px}
+select,input{font:inherit;padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--fg)}
+.chk{flex-direction:row;align-items:center;gap:5px;font-size:14px;color:var(--fg)}
+button{font:inherit;padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--fg);cursor:pointer}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-bottom:16px}
+.kpi{background:var(--card);border-radius:12px;padding:12px 14px}.kpi b{display:block;font-size:1.6rem}.kpi span{color:var(--mut);font-size:13px}
+svg{width:100%;height:auto;background:var(--card);border-radius:12px}
+.leg{display:flex;gap:14px;flex-wrap:wrap;margin:8px 0;font-size:13px}.leg i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px}
+table{width:100%;border-collapse:collapse;margin-top:16px;font-size:14px}th,td{text-align:right;padding:6px 8px;border-bottom:1px solid var(--line)}th:first-child,td:first-child{text-align:left}
+.note{color:var(--mut);font-size:13px;margin-top:14px}
+</style></head><body><main>
+<h1>Agenci AI w kodzie</h1>
+<p class="sub" id="sub">Ładowanie…</p>
+<div class="bar">
+ <label>Od<input type="date" id="from"></label><label>Do<input type="date" id="to"></label>
+ <span><button data-d="30">30 dni</button> <button data-d="90">90 dni</button> <button data-d="0">Wszystko</button></span>
+ <label>Repozytoria<select id="vis"><option value="">Wszystkie</option><option value="public">Publiczne</option><option value="private">Prywatne</option></select></label>
+ <label>Metryka<select id="metric"><option value="commits">Commity</option><option value="lines">Zmienione linie kodu</option><option value="linesDocs">Linie kodu + dokumenty i dane</option><option value="linesAll">Wszystko, z wygenerowanymi</option></select></label>
+ <label>Okres<select id="gran"><option value="day">Dzień</option><option value="week" selected>Tydzień</option><option value="month">Miesiąc</option></select></label>
+ <label>Model<select id="model"><option value="">Wszystkie</option></select></label>
+ <span id="fams"></span>
+</div>
+<div class="kpis" id="kpis"></div>
+<div class="leg" id="leg"></div>
+<svg id="chart" viewBox="0 0 900 320" role="img" aria-label="Wykres w czasie"></svg>
+<table id="tbl"></table>
+<p class="note"><b>Jak liczę.</b> Agent = commit z trailerem Co-Authored-By (Claude, Codex) lub bot. <b>„Bez oznaczenia”</b> to commity bez takiego trailera: nie da się z nich ustalić, czy pisał człowiek, czy agent bez trailera, więc realny udział agentów jest co najmniej taki, jak pokazany. Linie: dodane + usunięte z <code>git numstat</code>. Linie dzielę na trzy koszyki po rozszerzeniu pliku: <b>kod</b>, <b>dokumenty i dane</b> (md, txt, json, csv, srt, yaml) oraz <b>wygenerowane</b> (lockfile, dist, snapshoty, *.generated.*, grafiki). Domyślnie pokazuję tylko kod, bo boty i import danych potrafią dodać miliony linii json. To heurystyka po ścieżce pliku, nie dowód. Commity duplikowane w worktree liczone raz.</p>
+</main><script>
+const $=id=>document.getElementById(id),C={Claude:'var(--c0)',Codex:'var(--c1)',Boty:'var(--c2)','Bez oznaczenia':'var(--c3)'},fmt=n=>n.toLocaleString('pl-PL');
+let D,R,famOn={};
+fetch('data.json').then(r=>r.json()).then(d=>{D=d;const i=Object.fromEntries(d.cols.map((c,k)=>[c,k]));
+ R=d.rows.map(r=>({d:r[i.date],v:r[i.visibility],f:r[i.family],m:r[i.model],c:r[i.commits],l:r[i.added]+r[i.deleted],o:r[i.doc_added]+r[i.doc_deleted],g:r[i.gen_added]+r[i.gen_deleted]}));
+ const fams=[...new Set(R.map(r=>r.f))];fams.forEach(f=>famOn[f]=true);
+ $('fams').innerHTML=fams.map(f=>`<label class="chk"><input type="checkbox" data-f="${f}" checked>${f}</label>`).join('');
+ $('model').innerHTML+=[...new Set(R.filter(r=>r.m).map(r=>r.m))].sort().map(m=>`<option>${m}</option>`).join('');
+ $('from').value=d.since;$('to').value=d.generated;
+ document.querySelectorAll('input,select').forEach(e=>e.onchange=draw);
+ document.querySelectorAll('[data-f]').forEach(e=>e.onchange=()=>{famOn[e.dataset.f]=e.checked;draw()});
+ document.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{const n=+b.dataset.d,t=new Date(d.generated);$('to').value=d.generated;$('from').value=n?new Date(t-n*864e5).toISOString().slice(0,10):d.since;draw()});
+ $('sub').textContent=`Dane z ${d.since} do ${d.generated} · ${d.repos} repozytoriów · odświeżane automatycznie`;draw()});
+const val=(r,m)=>m==='commits'?r.c:m==='lines'?r.l:m==='linesDocs'?r.l+r.o:r.l+r.o+r.g;
+function key(d,g){if(g==='day')return d;if(g==='month')return d.slice(0,7);const t=new Date(d),w=(t.getDay()+6)%7;t.setDate(t.getDate()-w);return t.toISOString().slice(0,10)}
+function draw(){const m=$('metric').value,g=$('gran').value,vis=$('vis').value,mod=$('model').value,a=$('from').value,b=$('to').value;
+ const rows=R.filter(r=>r.d>=a&&r.d<=b&&(!vis||r.v===vis)&&famOn[r.f]&&(!mod||r.m===mod||r.f==='Bez oznaczenia'&&!mod));
+ const keys=[...new Set(rows.map(r=>key(r.d,g)))].sort(),fams=Object.keys(famOn).filter(f=>famOn[f]);
+ const S={};fams.forEach(f=>S[f]=Object.fromEntries(keys.map(k=>[k,0])));rows.forEach(r=>S[r.f][key(r.d,g)]+=val(r,m));
+ const tot=f=>rows.filter(r=>r.f===f);const sum=(x,k)=>x.reduce((s,r)=>s+r[k],0);
+ const agent=rows.filter(r=>r.f==='Claude'||r.f==='Codex'),all=sum(rows,'c');
+ $('kpis').innerHTML=[['Commity agentów',fmt(sum(agent,'c')),all?Math.round(100*sum(agent,'c')/all)+'% wszystkich':''],
+  ['Linie kodu agentów',fmt(sum(agent,'l')),'dokumenty i dane: '+fmt(sum(agent,'o'))+' · wygenerowane: '+fmt(sum(agent,'g'))],
+  ['Commity razem',fmt(all),''],['Linie kodu razem',fmt(sum(rows,'l')),'']].map(x=>`<div class="kpi"><b>${x[1]}</b>${x[0]}<br><span>${x[2]}</span></div>`).join('');
+ $('leg').innerHTML=fams.map(f=>`<span><i style="background:${C[f]||'var(--c2)'}"></i>${f}</span>`).join('');
+ const W=900,H=320,L=56,B=28,T=10,n=keys.length||1,bw=(W-L-10)/n;let mx=0;keys.forEach(k=>{mx=Math.max(mx,fams.reduce((s,f)=>s+S[f][k],0))});mx=mx||1;
+ let s='';for(let i=0;i<=4;i++){const y=T+(H-T-B)*(1-i/4);s+=`<line x1="${L}" x2="${W-10}" y1="${y}" y2="${y}" stroke="var(--line)"/><text x="${L-6}" y="${y+4}" text-anchor="end" font-size="11" fill="var(--mut)">${fmt(Math.round(mx*i/4))}</text>`}
+ keys.forEach((k,i)=>{let y=H-B;fams.forEach(f=>{const h=(H-T-B)*S[f][k]/mx;y-=h;s+=`<rect x="${L+i*bw+1}" y="${y}" width="${Math.max(bw-2,1)}" height="${h}" fill="${C[f]||'var(--c2)'}"><title>${k} · ${f}: ${fmt(S[f][k])}</title></rect>`});
+  if(i%Math.ceil(n/8)===0)s+=`<text x="${L+i*bw}" y="${H-8}" font-size="11" fill="var(--mut)">${k}</text>`});
+ $('chart').innerHTML=s;
+ $('tbl').innerHTML='<tr><th>Rodzaj</th><th>Commity</th><th>Linie kodu</th><th>Dokumenty i dane</th><th>Wygenerowane</th></tr>'+fams.map(f=>`<tr><td>${f}</td><td>${fmt(sum(tot(f),'c'))}</td><td>${fmt(sum(tot(f),'l'))}</td><td>${fmt(sum(tot(f),'o'))}</td><td>${fmt(sum(tot(f),'g'))}</td></tr>`).join('')}
+</script></body></html>
