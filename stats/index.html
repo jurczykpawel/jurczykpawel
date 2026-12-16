@@ -33,7 +33,7 @@ table{width:100%;border-collapse:collapse;margin-top:16px;font-size:14px}th,td{t
 <div class="leg" id="leg"></div>
 <svg id="chart" viewBox="0 0 900 320" role="img" aria-label="Wykres w czasie"></svg>
 <table id="tbl"></table>
-<p class="note"><b>Jak liczę.</b> Agent = commit z trailerem Co-Authored-By (Claude, Codex) lub bot. <b>„Bez oznaczenia”</b> to commity bez takiego trailera: nie da się z nich ustalić, czy pisał człowiek, czy agent bez trailera, więc realny udział agentów jest co najmniej taki, jak pokazany. Linie: dodane + usunięte z <code>git numstat</code>. Linie dzielę na trzy koszyki po rozszerzeniu pliku: <b>kod</b>, <b>dokumenty i dane</b> (md, txt, json, csv, srt, yaml) oraz <b>wygenerowane</b> (lockfile, dist, snapshoty, *.generated.*, grafiki). Domyślnie pokazuję tylko kod, bo boty i import danych potrafią dodać miliony linii json. To heurystyka po ścieżce pliku, nie dowód. Commity duplikowane w worktree liczone raz.</p>
+<p class="note">Dane poglądowe: liczone automatycznie z historii commitów, w przybliżeniu.</p>
 </main><script>
 const $=id=>document.getElementById(id),C={Claude:'var(--c0)',Codex:'var(--c1)',Boty:'var(--c2)','Bez oznaczenia':'var(--c3)'},fmt=n=>n.toLocaleString('pl-PL');
 let D,R,famOn={};
