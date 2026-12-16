@@ -5,7 +5,7 @@
 I use AI to build open source tools that replace expensive SaaS, so you can run your business on your own server for a fraction of the cost.
 
 <!-- COUNT:START -->
-**12** public projects &nbsp;·&nbsp; **⭐ 43** total stars &nbsp;·&nbsp; TypeScript · C# · PHP · Python · Shell
+**9** public projects &nbsp;·&nbsp; **⭐ 43** total stars &nbsp;·&nbsp; TypeScript · C# · PHP · Python · Shell
 <!-- COUNT:END -->
 &nbsp;·&nbsp; auto-updated nightly from GitHub 🤖
 
@@ -45,11 +45,6 @@ The AI-native self-hosting toolkit. Deploy 25+ production-optimized Docker apps 
 
 <sub>🐚 Shell &nbsp;·&nbsp; ⭐ 1</sub>
 
-### [captions-cli](https://github.com/jurczykpawel/captions-cli)
-Burn word-level karaoke captions onto videos — local Whisper + ffmpeg/libass, zero SaaS.
-
-<sub>🟦 TypeScript</sub>
-
 ### [countdown-timer](https://github.com/jurczykpawel/countdown-timer)
 Self-hosted animated countdown timer GIF generator for emails and web. 5 presets, boxes, auto-layout, evergreen timers, API key auth, multi-layer caching.
 
@@ -65,24 +60,14 @@ Universal REST API gateway for Poland's KSeF (National e-Invoice System), wrappi
 
 <sub>🎯 C#</sub>
 
-### [mikrus-n8n-manager](https://github.com/jurczykpawel/mikrus-n8n-manager)
-—
-
-<sub>🟦 TypeScript</sub>
-
 ### [playerstack](https://github.com/jurczykpawel/playerstack)
 Embeddable video player. One script tag. YouTube, Vimeo, MP4, HLS. Plugin-first. MIT.
 
 <sub>🟦 TypeScript</sub>
-
-### [tripAgent](https://github.com/jurczykpawel/tripAgent)
-—
 <!-- PROJECTS:END -->
 
 <!-- CONTRIB:START -->
-## Contributions Elsewhere
 
-- **[fix(registry): position flowchart typing beats with label-relative offsets](https://github.com/heygen-com/hyperframes/pull/2549)** in [heygen-com/hyperframes](https://github.com/heygen-com/hyperframes) — merged 2026-07-17
 <!-- CONTRIB:END -->
 
 ## Stack & Tools
