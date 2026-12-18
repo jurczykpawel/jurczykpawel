@@ -5,7 +5,7 @@
 I use AI to build open source tools that replace expensive SaaS, so you can run your business on your own server for a fraction of the cost.
 
 <!-- COUNT:START -->
-**9** public projects &nbsp;·&nbsp; **⭐ 44** total stars &nbsp;·&nbsp; TypeScript · C# · PHP · Python · Shell
+**9** public projects &nbsp;·&nbsp; **⭐ 47** total stars &nbsp;·&nbsp; TypeScript · C# · PHP · Python · Shell
 <!-- COUNT:END -->
 &nbsp;·&nbsp; auto-updated nightly from GitHub 🤖
 
@@ -28,7 +28,7 @@ Self-hosted, source-available Facebook & Instagram automation: publishing & sche
 ### [sellf](https://github.com/jurczykpawel/sellf)
 Self-hosted platform for selling digital products. Stripe payments, sales funnels, 0% platform fees.
 
-<sub>🟦 TypeScript &nbsp;·&nbsp; ⭐ 18</sub>
+<sub>🟦 TypeScript &nbsp;·&nbsp; ⭐ 20</sub>
 
 ### [ai-api-catalog](https://github.com/jurczykpawel/ai-api-catalog)
 Compare prices & providers for 2000+ AI models — LLMs, video, image, audio
@@ -43,7 +43,7 @@ Self-hostable form-to-email + transactional email sender on Cloudflare Workers (
 ### [stackpilot](https://github.com/jurczykpawel/stackpilot)
 The AI-native self-hosting toolkit. Deploy 25+ production-optimized Docker apps to any VPS with a single command.
 
-<sub>🐚 Shell &nbsp;·&nbsp; ⭐ 1</sub>
+<sub>🐚 Shell &nbsp;·&nbsp; ⭐ 2</sub>
 
 ### [countdown-timer](https://github.com/jurczykpawel/countdown-timer)
 Self-hosted animated countdown timer GIF generator for emails and web. 5 presets, boxes, auto-layout, evergreen timers, API key auth, multi-layer caching.
