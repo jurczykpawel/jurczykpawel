@@ -5,7 +5,7 @@
 I use AI to build open source tools that replace expensive SaaS, so you can run your business on your own server for a fraction of the cost.
 
 <!-- COUNT:START -->
-**9** public projects &nbsp;·&nbsp; **⭐ 47** total stars &nbsp;·&nbsp; TypeScript · C# · PHP · Python · Shell
+**10** public projects &nbsp;·&nbsp; **⭐ 47** total stars &nbsp;·&nbsp; TypeScript · C# · PHP · Python · Shell
 <!-- COUNT:END -->
 &nbsp;·&nbsp; auto-updated nightly from GitHub 🤖
 
@@ -44,6 +44,11 @@ Self-hostable form-to-email + transactional email sender on Cloudflare Workers (
 The AI-native self-hosting toolkit. Deploy 25+ production-optimized Docker apps to any VPS with a single command.
 
 <sub>🐚 Shell &nbsp;·&nbsp; ⭐ 2</sub>
+
+### [captions-cli](https://github.com/jurczykpawel/captions-cli)
+Burn word-level karaoke captions onto videos — local Whisper + ffmpeg/libass, zero SaaS.
+
+<sub>🟦 TypeScript</sub>
 
 ### [countdown-timer](https://github.com/jurczykpawel/countdown-timer)
 Self-hosted animated countdown timer GIF generator for emails and web. 5 presets, boxes, auto-layout, evergreen timers, API key auth, multi-layer caching.
