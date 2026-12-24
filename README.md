@@ -5,7 +5,7 @@
 I use AI to build open source tools that replace expensive SaaS, so you can run your business on your own server for a fraction of the cost.
 
 <!-- COUNT:START -->
-**10** public projects &nbsp;·&nbsp; **⭐ 47** total stars &nbsp;·&nbsp; TypeScript · C# · PHP · Python · Shell
+**11** public projects &nbsp;·&nbsp; **⭐ 48** total stars &nbsp;·&nbsp; TypeScript · C# · HTML · PHP · Python · Shell
 <!-- COUNT:END -->
 &nbsp;·&nbsp; auto-updated nightly from GitHub 🤖
 
@@ -23,7 +23,7 @@ I use AI to build open source tools that replace expensive SaaS, so you can run 
 ### [poststack](https://github.com/jurczykpawel/poststack)
 Self-hosted, source-available Facebook & Instagram automation: publishing & scheduling, inbox auto-replies, drip sequences and a contacts CRM. A ManyChat / Buffer alternative you fully own.
 
-<sub>🟦 TypeScript &nbsp;·&nbsp; ⭐ 20</sub>
+<sub>🟦 TypeScript &nbsp;·&nbsp; ⭐ 21</sub>
 
 ### [sellf](https://github.com/jurczykpawel/sellf)
 Self-hosted platform for selling digital products. Stripe payments, sales funnels, 0% platform fees.
@@ -54,6 +54,11 @@ Burn word-level karaoke captions onto videos — local Whisper + ffmpeg/libass, 
 Self-hosted animated countdown timer GIF generator for emails and web. 5 presets, boxes, auto-layout, evergreen timers, API key auth, multi-layer caching.
 
 <sub>🐘 PHP</sub>
+
+### [google-forms-frontend](https://github.com/jurczykpawel/google-forms-frontend)
+Your own page on top of a Google Form: paste the form's address, download plain HTML, CSS and JS. No backend, no build step.
+
+<sub>🌐 HTML</sub>
 
 ### [immich-tizen](https://github.com/jurczykpawel/immich-tizen)
 Immich client for Samsung Tizen TVs: albums and years on shelves, photo and video slideshows, QR code setup from your phone.
