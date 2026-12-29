@@ -5,7 +5,7 @@
 I use AI to build open source tools that replace expensive SaaS, so you can run your business on your own server for a fraction of the cost.
 
 <!-- COUNT:START -->
-**11** public projects &nbsp;·&nbsp; **⭐ 48** total stars &nbsp;·&nbsp; TypeScript · C# · HTML · PHP · Python · Shell
+**12** public projects &nbsp;·&nbsp; **⭐ 48** total stars &nbsp;·&nbsp; TypeScript · C# · HTML · PHP · Python · Shell
 <!-- COUNT:END -->
 &nbsp;·&nbsp; auto-updated nightly from GitHub 🤖
 
@@ -72,6 +72,11 @@ Universal REST API gateway for Poland's KSeF (National e-Invoice System), wrappi
 
 ### [playerstack](https://github.com/jurczykpawel/playerstack)
 Embeddable video player. One script tag. YouTube, Vimeo, MP4, HLS. Plugin-first. MIT.
+
+<sub>🟦 TypeScript</sub>
+
+### [trackstack](https://github.com/jurczykpawel/trackstack)
+Self-hosted consent banner, consent log and Google Tag Manager setup
 
 <sub>🟦 TypeScript</sub>
 <!-- PROJECTS:END -->
