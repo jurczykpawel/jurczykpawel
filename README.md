@@ -71,7 +71,7 @@ Universal REST API gateway for Poland's KSeF (National e-Invoice System), wrappi
 <sub>🎯 C#</sub>
 
 ### [playerstack](https://github.com/jurczykpawel/playerstack)
-Embeddable video player. One script tag. YouTube, Vimeo, MP4, HLS. Plugin-first. MIT.
+Embeddable video player. One script tag. YouTube, Vimeo, MP4, HLS. Plugin-first. Apache-2.0.
 
 <sub>🟦 TypeScript</sub>
 
